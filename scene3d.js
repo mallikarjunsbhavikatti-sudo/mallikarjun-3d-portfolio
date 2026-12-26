@@ -34,10 +34,10 @@
   scene.add(planeGroup);
 
   const poses = {
-    hero:    { url: "assets/hero-3d.jpg",    z: 0.0,  mesh: null, mat: null, basePos: null, typing: false },
-    about:   { url: "assets/about-3d.jpg",   z: 0.02, mesh: null, mat: null, basePos: null, typing: false },
-    work:    { url: "assets/work-3d.jpg",    z: 0.04, mesh: null, mat: null, basePos: null, typing: true },
-    contact: { url: "assets/contact-3d.jpg", z: 0.06, mesh: null, mat: null, basePos: null, typing: false }
+    hero:    { url: "assets/hero-model.jpg", z: 0.0,  mesh: null, mat: null, basePos: null, typing: false },
+    about:   { url: "assets/hero-model.jpg", z: 0.02, mesh: null, mat: null, basePos: null, typing: false },
+    work:    { url: "assets/hero-model.jpg", z: 0.04, mesh: null, mat: null, basePos: null, typing: false },
+    contact: { url: "assets/hero-model.jpg", z: 0.06, mesh: null, mat: null, basePos: null, typing: false }
   };
 
   let dims = { w: 6.3, h: 3.55 };
@@ -122,12 +122,12 @@
   const heroWord = document.getElementById("hero-bg-word");
   const sectionIds = ["hero", "about", "skills", "work", "experience", "contact"];
   const keyFrames = {
-    hero:       { x: 0,     y: -0.06, z: 4.35, rotY: 0,     scale: 1.05, pose: "hero" },
-    about:      { x: 0.78,  y: 0.02,  z: 5.05, rotY: -0.09, scale: 0.98, pose: "about" },
-    skills:     { x: -0.65, y: 0.02,  z: 5.15, rotY: 0.08,  scale: 0.96, pose: "about" },
-    work:       { x: 0.08,  y: 0.0,   z: 4.75, rotY: -0.03, scale: 1.03, pose: "work" },
-    experience: { x: 0.72,  y: -0.14, z: 5.55, rotY: -0.08, scale: 0.95, pose: "contact" },
-    contact:    { x: 0.42,  y: -0.18, z: 5.55, rotY: -0.04, scale: 0.95, pose: "contact" }
+    hero:       { x: 0,     y: -0.72, z: 3.15, rotY: 0,     scale: 1.08, pose: "hero" },
+    about:      { x: 0.55,  y: -0.45, z: 4.15, rotY: -0.08, scale: 1.0,  pose: "about" },
+    skills:     { x: -0.5,  y: -0.35, z: 4.45, rotY: 0.07,  scale: 0.98, pose: "about" },
+    work:       { x: 0.15,  y: -0.35, z: 4.15, rotY: 0.06,  scale: 1.02, pose: "work" },
+    experience: { x: 0.55,  y: -0.1,  z: 5.35, rotY: -0.07, scale: 0.96, pose: "contact" },
+    contact:    { x: 0.35,  y: -0.12, z: 5.35, rotY: -0.04, scale: 0.96, pose: "contact" }
   };
 
   function lerp(a, b, t) {
