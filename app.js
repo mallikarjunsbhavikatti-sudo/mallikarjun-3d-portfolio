@@ -135,4 +135,10 @@
       copyBtn.textContent = cfg.email;
     }
   });
+
+  // TV Remote / Keyboard Left-Right card navigation
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") track.scrollBy({ left: 380, behavior: "smooth" });
+    if (e.key === "ArrowLeft") track.scrollBy({ left: -380, behavior: "smooth" });
+  });
 })();

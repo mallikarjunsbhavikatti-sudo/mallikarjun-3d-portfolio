@@ -106,11 +106,18 @@
     mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
   });
 
-  window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+  function updateCameraForViewport() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    // Widen FOV slightly on portrait phones so full 3D character stays framed
+    camera.fov = aspect < 0.85 ? 48 : w >= 1920 ? 33 : 35;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
+    renderer.setSize(w, h);
+  }
+  updateCameraForViewport();
+  window.addEventListener("resize", updateCameraForViewport);
 
   const heroWord = document.getElementById("hero-bg-word");
   const sectionIds = ["hero", "about", "skills", "work", "experience", "contact"];
@@ -205,8 +212,11 @@
     }
 
     const state = sampleSectionPose(smoothY);
+    const isPhone = window.innerWidth < 768;
+    const xMult = isPhone ? 0.2 : 1.0;
+    const zBoost = isPhone ? 0.75 : 0;
 
-    planeGroup.position.x = state.x + smoothMouseX * 0.05;
+    planeGroup.position.x = state.x * xMult + smoothMouseX * 0.05;
     planeGroup.position.y = state.y + Math.sin(t * 1.1) * 0.012;
     planeGroup.rotation.y = state.rotY + smoothMouseX * 0.065;
     planeGroup.rotation.x = -smoothMouseY * 0.035;
@@ -214,8 +224,8 @@
 
     camera.position.x += (smoothMouseX * 0.14 - camera.position.x) * 0.07;
     camera.position.y += (-smoothMouseY * 0.08 - camera.position.y) * 0.07;
-    camera.position.z += (state.z - camera.position.z) * 0.08;
-    camera.lookAt(state.x * 0.35, 0.02, 0);
+    camera.position.z += (state.z + zBoost - camera.position.z) * 0.08;
+    camera.lookAt(state.x * xMult * 0.35, 0.02, 0);
 
     Object.keys(poses).forEach((key) => {
       const entry = poses[key];
